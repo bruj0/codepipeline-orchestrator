@@ -1,0 +1,20 @@
+# Terraform files
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfplan
+.terraform.lock.hcl
+crash.log
+
+# Environment variables
+.env
+
+# Credentials
+terraform.tfvars
+*.auto.tfvars
+
+# Local development overrides
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json

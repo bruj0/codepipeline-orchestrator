@@ -1,0 +1,16 @@
+version: '1.0'
+description: 'Component Manifest for ECS Deployment'
+artifact:
+  name: 'swift-poc-dev-repository'
+  version: 'v5-x86'
+  type: 'docker'
+  repository: '351334432989.dkr.ecr.eu-central-1.amazonaws.com/swift-poc-dev-repository:v5-x86'
+  environment:
+    variables:
+      ENV_VAR_1: 'test1'
+      ENV_VAR_2: 'test2'
+  deployment:
+    service: 'swift-poc-dev-ecs-service'
+    cluster: 'swift-poc-dev-ecs-cluster'
+    task_definition: 'swift-poc-dev-task'
+    desired_count: '1'

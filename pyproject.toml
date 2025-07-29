@@ -1,0 +1,15 @@
+[project]
+name = "agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "awscli>=1.38.8",
+    "boto3>=1.37.8",
+    "pyyaml>=6.0.2",
+    "requests>=2.32.3",
+]
+
+[tool.uv.workspace]
+members = ["tmp"]

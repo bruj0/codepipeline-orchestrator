@@ -1,0 +1,43 @@
+{
+  "executionRoleArn": "arn:aws:iam::123456789012:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "swift-poc-dev-repository",
+      "image": "351334432989.dkr.ecr.eu-central-1.amazonaws.com/swift-poc-dev-repository:v4-x86",
+      "essential": true,
+      "portMappings": [
+        {
+          "hostPort": 80,
+          "protocol": "tcp",
+          "containerPort": 80
+        }
+      ],
+      "environment": [
+        
+        {
+          "name": "ENV_VAR_1",
+          "value": "test1"
+        },
+        
+        {
+          "name": "ENV_VAR_2",
+          "value": "test2"
+        }
+        
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/swift-poc-dev-task",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ],
+  "family": "swift-poc-dev-task",
+  "requiresCompatibilities": ["FARGATE"],
+  "networkMode": "awsvpc",
+  "cpu": "256",
+  "memory": "512"
+}

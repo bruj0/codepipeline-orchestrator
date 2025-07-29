@@ -1,0 +1,35 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.x
+    commands:
+      - echo Installing dependencies...
+      - pip install -r scripts/requirements.txt
+
+  pre_build:
+    commands:
+      - echo Pre-build phase...
+      - echo Loading environment configuration...
+      - export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+      - export AWS_REGION=$(aws configure get region)
+
+  build:
+    commands:
+      - echo Building the application...
+      - echo Reading component manifest...
+      - python scripts/generate_deployment_files.py
+
+artifacts:
+  files:
+    - appspec.yaml
+    - taskdef.json
+    - component_manifest.yaml
+    - appspec.template.yaml
+    - taskdef.template.json
+    - scripts/generate_deployment_files.py
+
+cache:
+  paths:
+    - '/root/.cache/pip/**/*'

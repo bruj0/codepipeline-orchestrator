@@ -1,0 +1,4 @@
+
+# Build using the simple Dockerfile (add this to your existing Makefile)
+build-simple:
+	docker build -f Dockerfile.simple -t ${REGISTRY}/guestbook-go:${VERSION}-simple .
